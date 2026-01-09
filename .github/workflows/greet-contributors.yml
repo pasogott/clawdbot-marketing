@@ -1,0 +1,67 @@
+name: Greet Contributors
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Greet new contributors (Issue)
+        if: github.event_name == 'issues'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const isFirstIssue = context.payload.issue.author_association === 'FIRST_TIME_CONTRIBUTOR';
+            
+            if (isFirstIssue) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `🦞 Welcome to The Claw Crew, @${issue.user.login}!
+                
+Thank you for opening your first issue! We appreciate your interest in ClawdBot Marketing Automation.
+
+A maintainer will review your issue soon. In the meantime:
+- 📖 Check out our [Documentation](../README.md)
+- 🎭 Learn about [The Personas](../personas/)
+- 🤝 Read our [Contributing Guidelines](../CONTRIBUTING.md)
+
+*"The shells remember all contributions."* 🐚`
+              });
+            }
+      
+      - name: Greet new contributors (PR)
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const isFirstPR = context.payload.pull_request.author_association === 'FIRST_TIME_CONTRIBUTOR';
+            
+            if (isFirstPR) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body: `🦞 Welcome to The Claw Crew, @${pr.user.login}!
+                
+Thank you for your first pull request! This is exciting! 🎉
+
+Your PR will be reviewed by a maintainer soon. Here's what happens next:
+1. Automated checks will run
+2. A maintainer will review your changes
+3. We may request changes or approve
+4. Once approved, we'll merge!
+
+Thank you for contributing to ClawdBot Marketing Automation!
+
+*"Together we orchestrate better marketing."* 🦞🎯`
+              });
+            }

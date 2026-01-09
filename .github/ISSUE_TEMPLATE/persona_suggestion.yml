@@ -1,0 +1,174 @@
+name: 🎭 Persona Suggestion
+description: Suggest a new persona or improvements to existing ones
+title: "[Persona]: "
+labels: ["persona", "enhancement", "creative"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        🎭 Persona Suggestion! 
+        
+        Whether it's a brand new character or enhancements to existing ones, we want to hear it!
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Suggestion Type
+      options:
+        - New Persona Concept
+        - Enhancement to Bitter Barnacle
+        - Enhancement to Steamed Lobster
+        - Enhancement to Mantis Hype
+        - Enhancement to Deep Nautilus
+        - Enhancement to Marketing Manager
+    validations:
+      required: true
+
+  - type: input
+    id: persona-name
+    attributes:
+      label: Persona Name (if new)
+      description: What would this persona be called?
+      placeholder: e.g., "Skeptical Starfish"
+    validations:
+      required: false
+
+  - type: input
+    id: species
+    attributes:
+      label: Species/Type (if new)
+      description: What kind of crustacean or sea creature?
+      placeholder: e.g., "Starfish", "Octopus", "Sea Urchin"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: archetype
+    attributes:
+      label: Character Archetype
+      options:
+        - The Skeptic
+        - The Mentor
+        - The Chaos Agent
+        - The Perfectionist
+        - The Newcomer
+        - The Wise Elder
+        - The Rebel
+        - The Optimist
+        - The Pessimist
+        - Other (describe below)
+    validations:
+      required: false
+
+  - type: textarea
+    id: personality
+    attributes:
+      label: Personality & Voice
+      description: How does this persona think, speak, and behave?
+      placeholder: |
+        - Core traits
+        - Communication style
+        - Signature phrases
+        - Humor type
+        - Energy level
+    validations:
+      required: true
+
+  - type: textarea
+    id: role
+    attributes:
+      label: Marketing Role
+      description: What unique perspective or audience does this persona reach?
+      placeholder: What gap does this fill in the Claw Crew?
+    validations:
+      required: true
+
+  - type: textarea
+    id: content-examples
+    attributes:
+      label: Example Tweets/Content
+      description: Show us how this persona would tweet!
+      placeholder: |
+        Give us 3-5 example tweets in this persona's voice
+    validations:
+      required: false
+
+  - type: textarea
+    id: interactions
+    attributes:
+      label: Persona Interactions
+      description: How would this persona interact with existing characters?
+      placeholder: |
+        - vs. Bitter Barnacle: 
+        - vs. Steamed Lobster:
+        - vs. Mantis Hype:
+        - vs. Deep Nautilus:
+    validations:
+      required: false
+
+  - type: textarea
+    id: visual
+    attributes:
+      label: Visual Concept
+      description: How should this persona look?
+      placeholder: |
+        Colors, style, key visual elements, overall aesthetic
+    validations:
+      required: false
+
+  - type: textarea
+    id: posting-schedule
+    attributes:
+      label: Posting Schedule/Times
+      description: When would this persona post? What's their rhythm?
+      placeholder: e.g., "Early morning motivational posts, 5am-7am"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority-target
+    attributes:
+      label: Primary Target Audience
+      description: Who is this persona trying to reach?
+      options:
+        - Developers
+        - Tech enthusiasts
+        - AI community
+        - Business/Marketing professionals
+        - General tech Twitter
+        - Specific niche (describe below)
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Character Requirements
+      description: Does this persona meet the requirements?
+      options:
+        - label: Distinct personality (not too similar to existing personas)
+        - label: Adds value to marketing strategy
+        - label: Stays within safety guidelines
+        - label: Fits the crustacean/ocean theme
+        - label: Has clear content opportunities
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why This Persona?
+      description: Make your case! Why does The Claw Crew need this character?
+      placeholder: What makes this persona valuable?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I've read the existing persona documentation
+          required: true
+        - label: This persona offers something unique
+          required: true
+        - label: I'm willing to help develop this further
+          required: false

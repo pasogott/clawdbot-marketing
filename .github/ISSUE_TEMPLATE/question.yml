@@ -1,0 +1,58 @@
+name: ❓ Question
+description: Ask a question about the project
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got a question? We're here to help! 🦞
+        
+        Before asking, please check:
+        - 📖 [README.md](../README.md)
+        - 🚀 [GETTING_STARTED.md](../GETTING_STARTED.md)
+        - 🎭 [Persona Documentation](../personas/)
+        - 🤝 [CONTRIBUTING.md](../CONTRIBUTING.md)
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Question Category
+      options:
+        - General / About the Project
+        - Persona-related
+        - Implementation / Technical
+        - Strategy / Marketing
+        - Safety / Guidelines
+        - Contributing
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: Ask your question clearly
+      placeholder: What would you like to know?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Any additional context that might help us answer?
+      placeholder: What have you already tried or looked at?
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues for similar questions
+          required: true
+        - label: I have checked the documentation
+          required: true

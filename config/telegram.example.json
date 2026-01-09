@@ -1,0 +1,59 @@
+{
+  "bot": {
+    "token": "YOUR_TELEGRAM_BOT_TOKEN",
+    "name": "ClawdBot Marketing Manager"
+  },
+  "authorized_users": [
+    {
+      "chat_id": "YOUR_TELEGRAM_CHAT_ID",
+      "name": "Pascal",
+      "role": "admin",
+      "permissions": ["approve", "reject", "pause", "emergency", "reports"]
+    }
+  ],
+  "notifications": {
+    "daily_report": {
+      "enabled": true,
+      "time": "09:00",
+      "timezone": "Europe/Berlin"
+    },
+    "weekly_report": {
+      "enabled": true,
+      "day": "monday",
+      "time": "09:00"
+    },
+    "approval_requests": {
+      "enabled": true,
+      "priority_levels": {
+        "high": "immediate",
+        "medium": "batched_hourly",
+        "low": "daily_summary"
+      }
+    },
+    "performance_alerts": {
+      "enabled": true,
+      "triggers": {
+        "viral_post": "> 500 engagement",
+        "negative_feedback": "any harassment reports",
+        "technical_error": "posting failures"
+      }
+    }
+  },
+  "commands": {
+    "/status": "Show current activity",
+    "/report": "Generate performance report",
+    "/pause": "Pause posting (persona or all)",
+    "/resume": "Resume posting",
+    "/approve": "Approve queued content",
+    "/reject": "Reject queued content",
+    "/queue": "Show approval queue",
+    "/metrics": "Show current metrics",
+    "/emergency": "Stop all posting immediately",
+    "/help": "Show all commands"
+  },
+  "message_format": {
+    "use_markdown": true,
+    "include_emojis": true,
+    "language": "de"
+  }
+}

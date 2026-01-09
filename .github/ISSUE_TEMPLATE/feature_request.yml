@@ -1,0 +1,122 @@
+name: 💡 Feature Request / Idea
+description: Suggest an idea or new feature
+title: "[Feature]: "
+labels: ["enhancement", "idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea? We'd love to hear it! 🦞✨
+        
+        This could be a new persona concept, campaign idea, strategy improvement, or anything else!
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: What type of feature/idea is this?
+      options:
+        - New Persona Concept
+        - Existing Persona Enhancement
+        - Campaign/Content Idea
+        - Strategy Improvement
+        - Safety/Guidelines Enhancement
+        - Technical Feature (future implementation)
+        - Documentation Improvement
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: persona
+    attributes:
+      label: Related Persona (if applicable)
+      options:
+        - All Personas / General
+        - Bitter Barnacle
+        - Steamed Lobster
+        - Mantis Hype
+        - Deep Nautilus
+        - Marketing Manager
+        - New Persona Idea
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Feature/Idea Description
+      description: Describe your idea clearly and concisely
+      placeholder: What's your idea?
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem it Solves
+      description: What problem does this solve or what opportunity does it create?
+      placeholder: Why is this valuable?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How would you implement or approach this?
+      placeholder: Your suggested approach
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative Approaches
+      description: Have you considered other ways to achieve this?
+      placeholder: Other ideas you've thought about
+    validations:
+      required: false
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples or References
+      description: Any examples, screenshots, or references that illustrate your idea?
+      placeholder: Links, images, examples
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority (Your Opinion)
+      description: How important do you think this is?
+      options:
+        - Nice to have
+        - Would improve the project
+        - Important for success
+        - Critical / Blocking
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: considerations
+    attributes:
+      label: Considerations
+      description: Things to think about
+      options:
+        - label: This aligns with the project's creative/entertainment focus
+        - label: This maintains character consistency (if persona-related)
+        - label: This respects safety guidelines and community standards
+        - label: I'm willing to help implement/refine this idea
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues/ideas to avoid duplicates
+          required: true
+        - label: I have read the project documentation
+          required: true

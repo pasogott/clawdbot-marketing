@@ -1,0 +1,67 @@
+{
+  "manager": {
+    "role": "orchestrator",
+    "telegram": {
+      "enabled": true,
+      "chat_id": "YOUR_TELEGRAM_CHAT_ID"
+    }
+  },
+  "personas": {
+    "bitter-barnacle": {
+      "twitter": {
+        "handle": "@BitterBarnacle",
+        "api_key": "YOUR_TWITTER_API_KEY",
+        "api_secret": "YOUR_TWITTER_API_SECRET",
+        "access_token": "YOUR_ACCESS_TOKEN",
+        "access_secret": "YOUR_ACCESS_SECRET"
+      },
+      "bird_cli_profile": "bitter-barnacle",
+      "auto_approve": true,
+      "posting_enabled": true
+    },
+    "steamed-lobster": {
+      "twitter": {
+        "handle": "@SteamedLobster",
+        "api_key": "YOUR_TWITTER_API_KEY",
+        "api_secret": "YOUR_TWITTER_API_SECRET",
+        "access_token": "YOUR_ACCESS_TOKEN",
+        "access_secret": "YOUR_ACCESS_SECRET"
+      },
+      "bird_cli_profile": "steamed-lobster",
+      "auto_approve": false,
+      "posting_enabled": true,
+      "note": "Requires approval for roasts of accounts >10k followers"
+    },
+    "mantis-hype": {
+      "twitter": {
+        "handle": "@MantisHype",
+        "api_key": "YOUR_TWITTER_API_KEY",
+        "api_secret": "YOUR_TWITTER_API_SECRET",
+        "access_token": "YOUR_ACCESS_TOKEN",
+        "access_secret": "YOUR_ACCESS_SECRET"
+      },
+      "bird_cli_profile": "mantis-hype",
+      "auto_approve": true,
+      "posting_enabled": true
+    },
+    "deep-nautilus": {
+      "twitter": {
+        "handle": "@DeepNautilus",
+        "api_key": "YOUR_TWITTER_API_KEY",
+        "api_secret": "YOUR_TWITTER_API_SECRET",
+        "access_token": "YOUR_ACCESS_TOKEN",
+        "access_secret": "YOUR_ACCESS_SECRET"
+      },
+      "bird_cli_profile": "deep-nautilus",
+      "auto_approve": true,
+      "posting_enabled": true,
+      "special_posting_times": ["03:33", "11:11", "23:33"]
+    }
+  },
+  "main_account": {
+    "twitter": {
+      "handle": "@clawdbot",
+      "note": "Main account to monitor and amplify"
+    }
+  }
+}

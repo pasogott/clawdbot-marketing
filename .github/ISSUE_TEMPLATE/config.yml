@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Documentation
+    url: https://github.com/clawdbot/clawdbot-marketing/blob/main/README.md
+    about: Check out the full documentation first
+  - name: 🦞 ClawdBot Main Project
+    url: https://github.com/clawdbot/clawdbot
+    about: Visit the main ClawdBot repository
+  - name: 🌐 ClawdBot Website
+    url: https://clawd.bot
+    about: Learn more about ClawdBot
+  - name: 💬 Discussions
+    url: https://github.com/clawdbot/clawdbot-marketing/discussions
+    about: Ask questions and discuss ideas with the community

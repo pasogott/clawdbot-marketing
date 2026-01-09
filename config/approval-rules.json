@@ -1,0 +1,177 @@
+{
+  "auto_approve": {
+    "description": "Content that can be posted without human review",
+    "rules": [
+      {
+        "condition": "standard_persona_content",
+        "criteria": {
+          "on_brand": true,
+          "no_mentions_large_accounts": true,
+          "no_blocklist_adjacent": true
+        }
+      },
+      {
+        "condition": "small_account_engagement",
+        "criteria": {
+          "target_followers": "< 1000",
+          "engagement_type": ["reply", "quote"],
+          "sentiment": "positive or neutral"
+        }
+      },
+      {
+        "condition": "clawdbot_reactions",
+        "criteria": {
+          "target": "@clawdbot",
+          "content_type": ["celebrate", "react", "amplify"]
+        }
+      },
+      {
+        "condition": "scheduled_campaign",
+        "criteria": {
+          "pre_approved": true,
+          "within_campaign_parameters": true
+        }
+      }
+    ]
+  },
+  "require_approval": {
+    "description": "Content that needs human review before posting",
+    "rules": [
+      {
+        "condition": "large_account_mention",
+        "criteria": {
+          "target_followers": "> 10000"
+        },
+        "priority": "medium"
+      },
+      {
+        "condition": "competitor_engagement",
+        "criteria": {
+          "target_type": "competitor",
+          "first_interaction": true
+        },
+        "priority": "high"
+      },
+      {
+        "condition": "controversial_take",
+        "criteria": {
+          "sentiment": "negative",
+          "topic": ["tech_drama", "company_criticism"]
+        },
+        "priority": "medium"
+      },
+      {
+        "condition": "roast_intensity_high",
+        "criteria": {
+          "persona": "steamed-lobster",
+          "roast_level": "> 7/10"
+        },
+        "priority": "medium"
+      },
+      {
+        "condition": "brand_mention",
+        "criteria": {
+          "target_type": "corporate_brand"
+        },
+        "priority": "high"
+      },
+      {
+        "condition": "unusual_content",
+        "criteria": {
+          "off_pattern": true,
+          "experimental": true
+        },
+        "priority": "low"
+      }
+    ]
+  },
+  "immediate_escalation": {
+    "description": "Issues that require immediate human attention",
+    "triggers": [
+      {
+        "type": "negative_backlash",
+        "action": "pause_persona",
+        "alert": "immediate"
+      },
+      {
+        "type": "harassment_accusation",
+        "action": "pause_all",
+        "alert": "immediate"
+      },
+      {
+        "type": "someone_asks_to_stop",
+        "action": "pause_persona",
+        "alert": "immediate"
+      },
+      {
+        "type": "legal_concern",
+        "action": "pause_all",
+        "alert": "immediate"
+      },
+      {
+        "type": "technical_failure",
+        "action": "pause_affected",
+        "alert": "high"
+      },
+      {
+        "type": "security_issue",
+        "action": "pause_all",
+        "alert": "immediate"
+      }
+    ]
+  },
+  "persona_specific": {
+    "bitter-barnacle": {
+      "auto_approve_threshold": "high",
+      "notes": "Usually safe, watch for crossing into actual meanness"
+    },
+    "steamed-lobster": {
+      "auto_approve_threshold": "medium",
+      "notes": "Roasts need review if targeting accounts >10k or brands"
+    },
+    "mantis-hype": {
+      "auto_approve_threshold": "high",
+      "notes": "Usually safe, check for misinformation in extreme hype"
+    },
+    "deep-nautilus": {
+      "auto_approve_threshold": "high",
+      "notes": "Usually safe, check 3:33 AM posts don't get weird"
+    }
+  },
+  "safety_checks": {
+    "before_posting": [
+      "Check BLOCKLIST.md compliance",
+      "Verify not punching down",
+      "Confirm humor is clear",
+      "Review for potential misinterpretation",
+      "Brand alignment check"
+    ],
+    "after_posting": [
+      "Monitor initial reactions (first 30 min)",
+      "Check for negative sentiment",
+      "Watch for escalation",
+      "Track engagement metrics"
+    ]
+  },
+  "approval_workflow": {
+    "request_format": {
+      "persona": "Which character",
+      "content": "Full tweet text",
+      "target": "@ mentions if any",
+      "risk_level": "low|medium|high",
+      "reason_flagged": "Why it needs approval",
+      "context": "What triggered this content"
+    },
+    "response_options": {
+      "approve": "Post as-is",
+      "reject": "Don't post",
+      "edit": "Modify and resubmit",
+      "schedule": "Approve but delay posting"
+    },
+    "timeout": {
+      "low_priority": "24 hours (then auto-reject)",
+      "medium_priority": "4 hours (then notify again)",
+      "high_priority": "1 hour (then pause persona)"
+    }
+  }
+}
